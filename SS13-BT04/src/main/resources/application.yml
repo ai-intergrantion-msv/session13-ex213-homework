@@ -1,0 +1,24 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rikkei-express-audit-controller
+  main:
+    banner-mode: "off"
+  ai:
+    model:
+      mcp:
+        client:
+          enabled: false
+
+logging:
+  config: classpath:logback-spring.xml
+
+# Giới hạn lượt gọi tool trong 1 Agent Loop (Infinite Tool Loop Guard)
+rikkei:
+  agent:
+    max-tool-iterations: 8
+  audit:
+    incidents-log: C:/data/logistics/logs/daily_incidents.log
+    reports-dir: C:/data/logistics/reports/

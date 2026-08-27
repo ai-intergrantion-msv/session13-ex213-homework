@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rikkei-express-custom-tool
+  main:
+    banner-mode: "off"
+  ai:
+    model:
+      mcp:
+        client:
+          enabled: false   # cấu hình MCP qua Bean tường minh (McpClientConfig / McpToolRegistryConfig)
+
+logging:
+  config: classpath:logback-spring.xml

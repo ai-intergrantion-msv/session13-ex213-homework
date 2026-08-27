@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rikkei-express-mcp-client
+  main:
+    # Tắt hoàn toàn banner Spring Boot để stdout không bị nhiễu
+    banner-mode: "off"
+  ai:
+    model:
+      mcp:
+        client:
+          # Dùng configuration tường minh qua Bean (McpClientConfig),
+          # không auto-config để kiểm soát Stdio Transport đầy đủ hơn.
+          enabled: false
+
+logging:
+  # Chuyển logback sang chế độ quản lý bởi logback-spring.xml
+  config: classpath:logback-spring.xml
+
+# Các hằng số cấu hình MCP riêng
+mcp:
+  client:
+    # Timeout handshake (giây) - chống treo khi server con crash/chậm
+    connect-timeout-ms: 15000
+    # Tắt tự ghi log request/response ra stdout
+    stderr-logging: true

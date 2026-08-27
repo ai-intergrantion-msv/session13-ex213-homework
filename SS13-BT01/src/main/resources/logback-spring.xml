@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!--
+        SS13-BT01 - Triệt tiêu Stdio Pollution.
+        Toàn bộ console logging (Spring Boot + Hibernate + thư viện) được chuyển
+        về Standard Error (stderr) để giữ kênh Standard Output (stdout) sạch,
+        khỏi làm ô nhiễm giao thức MCP đang lắng nghe trên stdout của tiến trình cha.
+    -->
+    <property name="CONSOLE_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+
+    <!-- Console Appender ghi ra System.err thay vì System.out -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/client.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/client.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Mọi logger mặc định ghi về stderr -->
+    <root level="INFO">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <!-- Hibernate: điều hướng SQL logging về stderr, tránh dùng stdout -->
+    <logger name="org.hibernate.SQL" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+    </logger>
+    <logger name="org.hibernate.type.descriptor.sql" level="TRACE" additivity="false">
+        <appender-ref ref="STDERR"/>
+    </logger>
+
+    <!-- Spring Boot banner & internal logs cũng về stderr -->
+    <logger name="org.springframework.boot" level="INFO" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- MCP transport logs: ghi lại để dễ gỡ lỗi nhưng vẫn ở stderr -->
+    <logger name="io.modelcontextprotocol" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+</configuration>
